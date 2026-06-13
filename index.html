@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherNow - Real Time Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <header class="app-header">
+      <h1>🌤 WeatherNow</h1>
+      <p>Real-time weather powered by OpenWeatherMap</p>
+    </header>
+
+    <!-- Search Section -->
+    <div class="search-section">
+      <div class="search-box">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name..."
+          autocomplete="off"
+        >
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="search-history" id="searchHistory"></div>
+    </div>
+
+    <!-- Error Box -->
+    <div
+      class="error-box"
+      id="errorBox"
+      style="display:none"
+    ></div>
+
+    <!-- Loading Spinner -->
+    <div
+      class="loading"
+      id="loadingSpinner"
+      style="display:none"
+    >
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- Weather Card -->
+    <div
+      class="weather-card"
+      id="weatherCard"
+      style="display:none"
+    >
+
+      <!-- City & Date -->
+      <div class="weather-header">
+        <div>
+          <h2 id="cityName">--</h2>
+          <p id="lastUpdated">--</p>
+        </div>
+
+        <button
+          class="unit-toggle"
+          id="unitToggle"
+        >
+          Switch to °F
+        </button>
+      </div>
+
+      <!-- Main Weather -->
+      <div class="weather-main">
+        <img id="weatherIcon" src="" alt="weather icon">
+
+        <div class="temp-block">
+          <span
+            id="temperature"
+            class="temperature"
+          >
+            --
+          </span>
+
+          <span
+            class="unit-label"
+            id="unitLabel"
+          >
+            °C
+          </span>
+        </div>
+
+        <p
+          id="weatherDesc"
+          class="weather-desc"
+        >
+          --
+        </p>
+
+        <p
+          id="feelsLike"
+          class="feels-like"
+        >
+          Feels like: --
+        </p>
+      </div>
+
+      <!-- Weather Stats Grid -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">💧</span>
+          <span class="stat-label">Humidity</span>
+          <span
+            class="stat-value"
+            id="humidity"
+          >
+            --%
+          </span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">💨</span>
+          <span class="stat-label">Wind Speed</span>
+          <span
+            class="stat-value"
+            id="windSpeed"
+          >
+            -- m/s
+          </span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">🔭</span>
+          <span class="stat-label">Visibility</span>
+          <span
+            class="stat-value"
+            id="visibility"
+          >
+            -- km
+          </span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">📊</span>
+          <span class="stat-label">Pressure</span>
+          <span
+            class="stat-value"
+            id="pressure"
+          >
+            -- hPa
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
